@@ -1396,7 +1396,8 @@
       const CAREER_PHASES = [
         { label: "Estágio & formação (2002–2005)", years: 3, key: "formacao", order: 1 },
         { label: "Cargill (2002–2018)", years: 16, key: "cargill", order: 2 },
-        { label: "Lavoro/Integra (2020–2026)", years: 6, key: "lavoro", order: 3 }
+        { label: "Lavoro/Integra (2020–2026)", years: 6, key: "lavoro", order: 3 },
+        { label: "DLL / Azul Cargo (2026 – atual)", years: 1, key: "dll", order: 4, current: true }
       ];
 
       function getCareerData() {
@@ -1404,7 +1405,8 @@
         return {
           labels: sorted.map(function (p) { return p.label; }),
           years: sorted.map(function (p) { return p.years; }),
-          keys: sorted.map(function (p) { return p.key; })
+          keys: sorted.map(function (p) { return p.key; }),
+          current: sorted.map(function (p) { return !!p.current; })
         };
       }
 
@@ -1692,7 +1694,7 @@
             datasets: [{
               label: "Anos",
               data: career.years,
-              backgroundColor: [c.accent, c.accent2, c.accent3],
+              backgroundColor: [c.accent, c.accent2, c.accent3, "#a78bfa"],
               borderRadius: 8,
               borderSkipped: false
             }]
@@ -1730,6 +1732,9 @@
                 borderWidth: 1,
                 callbacks: {
                   label: function (ctx) {
+                    if (getCareerData().current[ctx.dataIndex]) {
+                      return " Atual — desde 11/2026";
+                    }
                     return " " + ctx.parsed.x + " ano(s)";
                   },
                   afterLabel: function () {
