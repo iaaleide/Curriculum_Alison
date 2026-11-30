@@ -996,6 +996,8 @@
         </div>
         <div class="hero-cta">
           <a href="curriculum.pdf" class="btn btn-primary" download>Baixar PDF</a>
+          <a href="curriculum.xlsx" class="btn btn-ghost" download>Baixar Excel</a>
+          <a href="curriculum.csv" class="btn btn-ghost" download>Baixar CSV</a>
           <a href="#experiencia" class="btn btn-ghost">Ver experiência</a>
         </div>
       </div>
@@ -1137,15 +1139,37 @@
 
       <section id="experiencia" aria-labelledby="experiencia-title">
         <h2 class="section-title reveal" id="experiencia-title">Experiência profissional</h2>
-        <p class="section-sub reveal">Multinacional Cargill (16 anos) e Grupo Lavoro/Integra (2020–2026). Clique em cada cargo para expandir.</p>
+        <p class="section-sub reveal">Atuação atual na DLL Logística (Azul Cargo), além da multinacional Cargill (16 anos) e do Grupo Lavoro/Integra (2020–2026). Clique em cada cargo para expandir.</p>
         <div class="exp-tabs reveal" role="tablist" aria-label="Filtrar experiências">
           <button type="button" class="exp-tab active" data-filter="all">Todos</button>
+          <button type="button" class="exp-tab" data-filter="dll">DLL</button>
           <button type="button" class="exp-tab" data-filter="lavoro">Lavoro</button>
           <button type="button" class="exp-tab" data-filter="cargill">Cargill</button>
         </div>
         <div class="timeline reveal" id="timeline">
 
-          <article class="timeline-item open" data-company="lavoro">
+          <article class="timeline-item open" data-company="dll">
+            <button type="button" class="timeline-header" aria-expanded="true">
+              <div class="title-wrap">
+                <span class="job-title">Prestador de Serviço (PJ) — Departamento Pessoal, Fiscal e Operações</span>
+                <span class="company">DLL Logística — Azul Cargo</span>
+              </div>
+              <span class="period">11/2026 — atual</span>
+              <svg class="timeline-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="timeline-body">
+              <div class="timeline-content">
+                <p class="job-meta">Prestador de serviço (PJ) · Cliente: Azul Cargo</p>
+                <ul>
+                  <li><strong>Departamento Pessoal:</strong> contratação de colaboradores e controle de cartão de ponto, em alinhamento com os processos admissional e demissional; elo com a contabilidade nas apurações dos processos do RH.</li>
+                  <li><strong>Departamento Fiscal:</strong> acompanhamento dos livros fiscais de entrada e saída; elo com a contabilidade nas apurações dos impostos.</li>
+                  <li><strong>Azul Cargo (operações):</strong> acompanhamento dos processos operacionais junto à equipe na recepção e expedição das mercadorias.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="timeline-item" data-company="lavoro">
             <button type="button" class="timeline-header" aria-expanded="true">
               <div class="title-wrap">
                 <span class="job-title">Coordenador Logístico e Operações</span>
@@ -1343,7 +1367,7 @@
   </main>
 
   <footer>
-    <p>&copy; <span id="year"></span> Alison Sampaio de Oliveira · <a href="curriculum.pdf" download>Baixar curriculum.pdf</a></p>
+    <p>&copy; <span id="year"></span> Alison Sampaio de Oliveira · <a href="curriculum.pdf" download>Baixar curriculum.pdf</a> · <a href="curriculum.xlsx" download>Baixar curriculum.xlsx</a> · <a href="curriculum.csv" download>Baixar curriculum.csv</a></p>
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite">Copiado!</div>
@@ -1372,7 +1396,8 @@
       const CAREER_PHASES = [
         { label: "Estágio & formação (2002–2005)", years: 3, key: "formacao", order: 1 },
         { label: "Cargill (2002–2018)", years: 16, key: "cargill", order: 2 },
-        { label: "Lavoro/Integra (2020–2026)", years: 6, key: "lavoro", order: 3 }
+        { label: "Lavoro/Integra (2020–2026)", years: 6, key: "lavoro", order: 3 },
+        { label: "DLL / Azul Cargo (2026 – atual)", years: 1, key: "dll", order: 4, current: true }
       ];
 
       function getCareerData() {
@@ -1380,7 +1405,8 @@
         return {
           labels: sorted.map(function (p) { return p.label; }),
           years: sorted.map(function (p) { return p.years; }),
-          keys: sorted.map(function (p) { return p.key; })
+          keys: sorted.map(function (p) { return p.key; }),
+          current: sorted.map(function (p) { return !!p.current; })
         };
       }
 
@@ -1668,7 +1694,7 @@
             datasets: [{
               label: "Anos",
               data: career.years,
-              backgroundColor: [c.accent, c.accent2, c.accent3],
+              backgroundColor: [c.accent, c.accent2, c.accent3, "#a78bfa"],
               borderRadius: 8,
               borderSkipped: false
             }]
@@ -1706,6 +1732,9 @@
                 borderWidth: 1,
                 callbacks: {
                   label: function (ctx) {
+                    if (getCareerData().current[ctx.dataIndex]) {
+                      return " Atual — desde 11/2026";
+                    }
                     return " " + ctx.parsed.x + " ano(s)";
                   },
                   afterLabel: function () {
